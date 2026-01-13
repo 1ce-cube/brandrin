@@ -5,7 +5,6 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Pomelo.EntityFrameworkCore.MySql.Infrastructure;
 using brandrin.Data;
-using brandrin.Filters;
 using brandrin.Repositories;
 using brandrin.Services;
 
@@ -48,7 +47,6 @@ builder.Services.AddScoped<IServiceMapper, ServiceMapper>();
 builder.Services.AddScoped<IServiceManagementService, ServiceManagementService>();
 builder.Services.AddScoped<IServiceTagService, ServiceTagService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
-builder.Services.AddScoped<IImageService, ImageService>();
 
 /* JWT */
 var jwtSettings = builder.Configuration.GetSection("JwtSettings");
@@ -110,9 +108,6 @@ builder.Services.AddSwaggerGen(options =>
         }
     });
 
-    options.SchemaFilter<FileUploadSchemaFilter>();
-    options.ParameterFilter<FileUploadParameterFilter>();
-    options.OperationFilter<FileUploadOperationFilter>();
 });
 
 var app = builder.Build();

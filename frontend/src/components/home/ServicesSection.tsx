@@ -1,9 +1,27 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { LazyLoadImage } from 'react-lazy-load-image-component'
-import servicesData from '../../data/services.json'
+import { serviceApi, ServiceConfig } from '../../services/api'
 
 const ServicesSection: React.FC = () => {
+  const [services, setServices] = useState<ServiceConfig[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const loadServices = async () => {
+      try {
+        const data = await serviceApi.getAllServices()
+        setServices(data)
+      } catch (error) {
+        console.error('Error loading services:', error)
+        setServices([])
+      } finally {
+        setLoading(false)
+      }
+    }
+    loadServices()
+  }, [])
+
   return (
     <section className="dg-service2 pb120 pt120">
       <div className="container">
@@ -19,31 +37,43 @@ const ServicesSection: React.FC = () => {
           </div>
         </div>
         <div className="row upset ovr-bg2 ho-gdnt">
-          {servicesData.services.map((service, index) => (
-            <div
-              key={service.id}
-              className="col-lg-4 col-sm-6 mt30 wow fadeInUp"
-              data-wow-delay={`${(index + 1) * 0.2}s`}
-            >
-              <div className="s-block up-hor ovr-base">
-                <div className="nn-card-set">
-                  <div className="s-card-icon">
-                    <LazyLoadImage
-                      src={service.image}
-                      alt={service.title}
-                      className="img-fluid"
-                      effect="blur"
-                    />
+          {loading ? (
+            <div className="col-12 text-center">
+              <p>Loading services...</p>
+            </div>
+          ) : services.length === 0 ? (
+            <div className="col-12 text-center">
+              <p>No services available at the moment.</p>
+            </div>
+          ) : (
+            services.map((service, index) => (
+              <div
+                key={service.id || index}
+                className="col-lg-4 col-sm-6 mt30 wow fadeInUp"
+                data-wow-delay={`${(index + 1) * 0.2}s`}
+              >
+                <div className="s-block up-hor ovr-base">
+                  <div className="nn-card-set">
+                    <div className="s-card-icon">
+                      {service.hero?.header && (
+                        <LazyLoadImage
+                          src={service.portfolio?.images?.[0]?.imageUrl || '/images/default-service.png'}
+                          alt={service.name}
+                          className="img-fluid"
+                          effect="blur"
+                        />
+                      )}
+                    </div>
                   </div>
                 </div>
+                <div style={{ padding: '15px 0 0 0' }} align="center">
+                  <Link to={`/service/${service.slug}`}>
+                    Learn More <i className="fas fa-chevron-right fa-icon"></i>
+                  </Link>
+                </div>
               </div>
-              <div style={{ padding: '15px 0 0 0' }} align="center">
-                <Link to={service.link}>
-                  Learn More <i className="fas fa-chevron-right fa-icon"></i>
-                </Link>
-              </div>
-            </div>
-          ))}
+            ))
+          )}
           <div className="-cta-btn mt70">
             <div className="free-cta-title v-center wow zoomInDown" data-wow-delay="1s">
               <p>

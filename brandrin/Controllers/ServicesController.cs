@@ -28,20 +28,6 @@ public class ServicesController : ControllerBase
     }
 
     /// <summary>
-    /// Get a service by ID
-    /// </summary>
-    [HttpGet("{id}")]
-    public async Task<ActionResult<ServiceConfigDto>> GetServiceById(string id)
-    {
-        var service = await _service.GetServiceByIdAsync(id);
-        if (service == null)
-        {
-            return NotFound(new { message = $"Service with id '{id}' not found." });
-        }
-        return Ok(service);
-    }
-
-    /// <summary>
     /// Get a service by slug
     /// </summary>
     [HttpGet("slug/{slug}")]
@@ -70,7 +56,7 @@ public class ServicesController : ControllerBase
         try
         {
             var created = await _service.CreateServiceAsync(dto);
-            return CreatedAtAction(nameof(GetServiceById), new { id = created.Id }, created);
+            return CreatedAtAction(nameof(GetServiceBySlug), new { slug = created.Slug }, created);
         }
         catch (Exception ex)
         {

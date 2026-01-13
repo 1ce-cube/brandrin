@@ -134,19 +134,10 @@ const ServiceManagement: React.FC = () => {
       setServices(data)
       buildHierarchy(data)
     } catch (err) {
-      console.warn('Unexpected error loading services:', err)
-      try {
-        const stored = localStorage.getItem('serviceConfigs')
-        if (stored) {
-          const data = JSON.parse(stored)
-          const servicesData = data.services || []
-          setServices(servicesData)
-          buildHierarchy(servicesData)
-        }
-      } catch {
-        setServices([])
-        setHierarchy([])
-      }
+      console.error('Error loading services:', err)
+      setError('Failed to load services. Please try again later.')
+      setServices([])
+      setHierarchy([])
     } finally {
       setLoading(false)
     }

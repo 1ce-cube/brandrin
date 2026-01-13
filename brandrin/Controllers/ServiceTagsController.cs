@@ -36,20 +36,6 @@ public class ServiceTagsController : ControllerBase
     }
 
     /// <summary>
-    /// Get a base service tag by ID (READ-ONLY reference data)
-    /// </summary>
-    [HttpGet("base/{id}")]
-    public async Task<ActionResult<BaseServiceTagDto>> GetBaseTagById(string id)
-    {
-        var tag = await _service.GetBaseTagByIdAsync(id);
-        if (tag == null)
-        {
-            return NotFound(new { message = $"Base service tag with id '{id}' not found." });
-        }
-        return Ok(tag);
-    }
-
-    /// <summary>
     /// Get all child tags for a base tag (READ-ONLY reference data)
     /// Used when a base tag is selected to show available child tags
     /// </summary>
@@ -57,16 +43,6 @@ public class ServiceTagsController : ControllerBase
     public async Task<ActionResult<IEnumerable<ChildServiceTagDto>>> GetChildTagsByBaseTag(string baseTagId)
     {
         var tags = await _service.GetChildTagsByBaseTagIdAsync(baseTagId);
-        return Ok(tags);
-    }
-
-    /// <summary>
-    /// Get all child service tags (READ-ONLY reference data)
-    /// </summary>
-    [HttpGet("children")]
-    public async Task<ActionResult<IEnumerable<ChildServiceTagDto>>> GetAllChildTags()
-    {
-        var tags = await _service.GetAllChildTagsAsync();
         return Ok(tags);
     }
 

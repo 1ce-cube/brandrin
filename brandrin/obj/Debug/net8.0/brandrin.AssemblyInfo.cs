@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("brandrin")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f3535b704ad3a987e6ee69975fe75cc1cf7945ac")]
 [assembly: System.Reflection.AssemblyProductAttribute("brandrin")]
 [assembly: System.Reflection.AssemblyTitleAttribute("brandrin")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
