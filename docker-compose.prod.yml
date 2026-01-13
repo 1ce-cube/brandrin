@@ -1,0 +1,80 @@
+# Production overrides for docker-compose.yml
+# Use with: docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+version: "3.9"
+
+services:
+  mysql:
+    # Production MySQL configuration
+    command: 
+      - --default-authentication-plugin=mysql_native_password
+      - --max_connections=200
+      - --innodb_buffer_pool_size=1G
+      - --innodb_log_file_size=256M
+    # Remove port mapping in production (only accessible internally)
+    ports: []
+    # Or keep it but bind to localhost only:
+    # ports:
+    #   - "127.0.0.1:3306:3306"
+
+  brandrin-api:
+    # Production API configuration
+    restart: always
+    # Remove port mapping if using reverse proxy
+    # ports: []
+    # Or bind to localhost only:
+    # ports:
+    #   - "127.0.0.1:5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      # CORS for production - set via environment variable or .env file
+      # Example: CORS_ALLOWED_ORIGINS=https://yourdomain.com,https://www.yourdomain.com
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS:-}
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # phpMyAdmin - MySQL Database Management
+  # WARNING: In production, ensure phpMyAdmin is:
+  # 1. Only accessible via VPN/internal network
+  # 2. Protected by authentication/HTTPS
+  # 3. Or completely disabled if not needed
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: brandrin_phpmyadmin
+    restart: unless-stopped
+    # SECURITY: Only expose on localhost or remove port mapping entirely
+    # Use reverse proxy with authentication for production access
+    ports:
+      - "127.0.0.1:${PHPMYADMIN_PORT:-8080}:80"
+    environment:
+      - PMA_HOST=mysql
+      - PMA_PORT=3306
+      - PMA_USER=${MYSQL_USER:-appuser}
+      - PMA_PASSWORD=${MYSQL_PASSWORD:-apppass}
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-root}
+      - UPLOAD_LIMIT=300M
+      # Enable additional security in production
+      - PMA_ABSOLUTE_URI=${PHPMYADMIN_URL:-http://localhost:8080}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - brandrin_network
+    # Uncomment to disable phpMyAdmin in production
+    # profiles:
+    #   - disabled
+

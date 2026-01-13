@@ -1,0 +1,46 @@
+/* Import all CSS files */
+@import url('/css/bootstrap.min.css');
+@import url('/css/plugin.min.css');
+@import url('/css/style.css');
+@import url('/css/responsive.css');
+@import url('/css/darkmode.css');
+
+/* Custom mouse cursor styles */
+.mouse-cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease;
+}
+
+.cursor {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.cursor-follow {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fix: Make circle span not block pointer events on buttons/links */
+/* This ensures clicks pass through the span to the parent anchor/button */
+.lnk .circle,
+.btn-br .circle,
+.btn-main .circle,
+.btn .circle,
+a .circle,
+button .circle {
+  pointer-events: none;
+}
+

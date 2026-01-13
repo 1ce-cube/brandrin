@@ -1,0 +1,34 @@
+# Local Development Override for docker-compose.yml
+# Use with: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+
+version: "3.9"
+
+services:
+  mysql:
+    # Expose MySQL port for local development tools
+    ports:
+      - "3306:3306"
+    # Use less strict settings for development
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  brandrin-api:
+    # Expose API port for local access
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      # Allow Swagger in development
+      - ASPNETCORE_URLS=http://+:8080
+      # CORS for development - allow all common dev origins
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS:-http://localhost,http://localhost:80,http://localhost:3000,http://localhost:5173,http://localhost:5174,http://127.0.0.1,http://127.0.0.1:80}
+    # Mount source code for hot reload (optional - requires volume mount)
+    # volumes:
+    #   - ./brandrin:/app
+    #   - /app/bin
+    #   - /app/obj
+
+  phpmyadmin:
+    # phpMyAdmin for development - accessible on port 8081 to avoid conflict with API
+    ports:
+      - "8081:80"
+

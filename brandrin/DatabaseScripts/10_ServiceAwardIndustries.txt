@@ -1,0 +1,17 @@
+-- Table: ServiceAwardIndustries
+-- MySQL 8.0
+-- Database: brandrindb
+
+USE brandrindb;
+
+CREATE TABLE IF NOT EXISTS ServiceAwardIndustries (
+    Id VARCHAR(36) PRIMARY KEY,
+    ServiceAwardsId VARCHAR(36) NOT NULL,
+    Icon VARCHAR(500) NOT NULL,
+    Name VARCHAR(200) NOT NULL,
+    SortOrder INT NOT NULL DEFAULT 0,
+    FOREIGN KEY (ServiceAwardsId) REFERENCES ServiceAwards(Id) ON DELETE CASCADE,
+    INDEX idx_service_awards_id (ServiceAwardsId),
+    INDEX idx_sort_order (SortOrder)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

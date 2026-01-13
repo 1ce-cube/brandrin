@@ -1,0 +1,334 @@
+.create-user-page {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  background: #000;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  z-index: 9999;
+}
+
+/* Full screen background with diagonal lines */
+.create-user-page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: 
+    linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(139, 92, 246, 0.1) 50%, #000 100%),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.03) 2px,
+      rgba(255, 255, 255, 0.03) 4px
+    );
+  z-index: 0;
+}
+
+.create-user-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+}
+
+.create-user-hero .text-block {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.create-user-hero .container {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.create-user-hero .row {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.create-user-hero .col-lg-6 {
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 !important;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 600px;
+}
+
+.create-user-form-container {
+  background: #fff;
+  padding: 80px 60px;
+  border-radius: 0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  backdrop-filter: none;
+  width: 100%;
+  max-width: 600px;
+  min-height: auto;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+
+.create-user-header {
+  text-align: left;
+  margin-bottom: 40px;
+}
+
+.create-user-header h2 {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.create-user-header h2 .welcome-text {
+  color: #8b5cf6;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.create-user-header h2 .back-text {
+  color: #000;
+  display: block;
+}
+
+.create-user-header p {
+  color: #666;
+  font-size: 16px;
+  margin: 0;
+  font-weight: 400;
+  font-family: 'Poppins', sans-serif;
+}
+
+.create-user-form {
+  margin-top: 20px;
+}
+
+.create-user-form .form-group {
+  margin-bottom: 25px;
+}
+
+.create-user-form label {
+  display: block;
+  margin-bottom: 12px;
+  color: #000;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.create-user-form .form-control {
+  width: 100%;
+  padding: 18px 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 0;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: #fff;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+.create-user-form .form-group:first-of-type .form-control {
+  border-color: #8b5cf6;
+}
+
+.create-user-form .form-control:focus {
+  outline: none;
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+.create-user-form .form-control:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.create-user-form .btn {
+  padding: 20px 30px;
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 10px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+  width: 100%;
+}
+
+.create-user-form .btn-main {
+  background: linear-gradient(180deg, #3b82f6 0%, #8b5cf6 100%);
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.create-user-form .btn-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+}
+
+.create-user-form .btn-main:active {
+  transform: translateY(0);
+}
+
+.create-user-form .btn-main .circle {
+  display: none;
+}
+
+.create-user-form .btn-secondary {
+  background: #6c757d;
+  color: #fff;
+  border: none;
+}
+
+.create-user-form .btn-secondary:hover {
+  background: #5a6268;
+  transform: translateY(-2px);
+}
+
+.create-user-form .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.create-user-footer {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.alert {
+  padding: 12px 20px;
+  margin-bottom: 20px;
+  border-radius: 0;
+  font-size: 14px;
+}
+
+.alert-danger {
+  background-color: #fee;
+  color: #c33;
+  border: 1px solid #fcc;
+}
+
+.alert-success {
+  background-color: #efe;
+  color: #3a3;
+  border: 1px solid #cfc;
+}
+
+.users-list {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 2px solid #e0e0e0;
+}
+
+.users-list h4 {
+  color: #000;
+  font-size: 20px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+}
+
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.user-card {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 0;
+  border: 1px solid #e0e0e0;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.user-info strong {
+  color: #000;
+  font-size: 16px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.user-info small {
+  color: #666;
+  font-size: 12px;
+}
+
+/* Remove background image overlay */
+.create-user-hero[data-background] {
+  background-image: none !important;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .create-user-hero .col-lg-6 {
+    max-width: 100%;
+    padding: 0 20px !important;
+  }
+
+  .create-user-form-container {
+    padding: 60px 40px;
+    max-width: 100%;
+  }
+
+  .create-user-header h2 {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .create-user-form-container {
+    padding: 40px 30px;
+  }
+
+  .create-user-header h2 {
+    font-size: 36px;
+  }
+
+  .users-grid {
+    grid-template-columns: 1fr;
+  }
+}

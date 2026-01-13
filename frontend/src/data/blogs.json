@@ -1,0 +1,29 @@
+{
+  "blogs": [
+    {
+      "id": 1,
+      "title": "Top 10 Logo Design Trends to Watch in 2025",
+      "image": "/images/blog/top-10-logo-design-trends-to-watch-in-2025-t.jpg",
+      "excerpt": "In today's competitive business world, your logo is the face of your brand — and it needs to evolve. As 2025 unfolds, graphic designers and businesses are leaning into modern aesthetics, tech-driven visuals, and human-centered design. In this blog, we explore the top 10 logo design trends of 2025 that will define the future of branding.",
+      "date": "2025-01-15",
+      "slug": "top-10-logo-design-trends-2025"
+    },
+    {
+      "id": 2,
+      "title": "Top 10 Logo Design Trends to Watch in 2025",
+      "image": "/images/blog/top-10-logo-design-trends-to-watch-in-2025-t.jpg",
+      "excerpt": "In today's competitive business world, your logo is the face of your brand — and it needs to evolve. As 2025 unfolds, graphic designers and businesses are leaning into modern aesthetics, tech-driven visuals, and human-centered design. In this blog, we explore the top 10 logo design trends of 2025 that will define the future of branding.",
+      "date": "2025-01-10",
+      "slug": "top-10-logo-design-trends-2025-2"
+    },
+    {
+      "id": 3,
+      "title": "Top 10 Logo Design Trends to Watch in 2025",
+      "image": "/images/blog/top-10-logo-design-trends-to-watch-in-2025-t.jpg",
+      "excerpt": "In today's competitive business world, your logo is the face of your brand — and it needs to evolve. As 2025 unfolds, graphic designers and businesses are leaning into modern aesthetics, tech-driven visuals, and human-centered design. In this blog, we explore the top 10 logo design trends of 2025 that will define the future of branding.",
+      "date": "2025-01-05",
+      "slug": "top-10-logo-design-trends-2025-3"
+    }
+  ]
+}
+

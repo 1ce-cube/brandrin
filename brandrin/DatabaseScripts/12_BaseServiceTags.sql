@@ -1,0 +1,17 @@
+-- Table: BaseServiceTags
+-- MySQL 8.0
+-- Database: brandrindb
+
+USE brandrindb;
+
+CREATE TABLE IF NOT EXISTS BaseServiceTags (
+    Id VARCHAR(36) PRIMARY KEY,
+    Name VARCHAR(200) NOT NULL UNIQUE,
+    Slug VARCHAR(200) NOT NULL UNIQUE,
+    SortOrder INT NOT NULL DEFAULT 0,
+    CreatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UpdatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_slug (Slug),
+    INDEX idx_sort_order (SortOrder)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

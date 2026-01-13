@@ -1,0 +1,16 @@
+-- Table: ServicePortfolioImages
+-- MySQL 8.0
+-- Database: brandrindb
+
+USE brandrindb;
+
+CREATE TABLE IF NOT EXISTS ServicePortfolioImages (
+    Id VARCHAR(36) PRIMARY KEY,
+    ServicePortfolioId VARCHAR(36) NOT NULL,
+    ImageUrl VARCHAR(500) NOT NULL,
+    SortOrder INT NOT NULL DEFAULT 0,
+    FOREIGN KEY (ServicePortfolioId) REFERENCES ServicePortfolio(Id) ON DELETE CASCADE,
+    INDEX idx_service_portfolio_id (ServicePortfolioId),
+    INDEX idx_sort_order (SortOrder)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

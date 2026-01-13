@@ -1,0 +1,17 @@
+-- Table: ServiceAbout
+-- MySQL 8.0
+-- Database: brandrindb
+
+USE brandrindb;
+
+CREATE TABLE IF NOT EXISTS ServiceAbout (
+    Id VARCHAR(36) PRIMARY KEY,
+    ServiceId VARCHAR(36) NOT NULL UNIQUE,
+    Header TEXT NOT NULL,
+    Paragraph TEXT NOT NULL,
+    Image1 VARCHAR(500) NOT NULL DEFAULT '',
+    Image2 VARCHAR(500) NOT NULL DEFAULT '',
+    FOREIGN KEY (ServiceId) REFERENCES Services(Id) ON DELETE CASCADE,
+    INDEX idx_service_id (ServiceId)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

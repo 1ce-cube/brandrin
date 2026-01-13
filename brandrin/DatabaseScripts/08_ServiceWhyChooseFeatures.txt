@@ -1,0 +1,18 @@
+-- Table: ServiceWhyChooseFeatures
+-- MySQL 8.0
+-- Database: brandrindb
+
+USE brandrindb;
+
+CREATE TABLE IF NOT EXISTS ServiceWhyChooseFeatures (
+    Id VARCHAR(36) PRIMARY KEY,
+    ServiceWhyChooseId VARCHAR(36) NOT NULL,
+    Icon VARCHAR(500) NOT NULL,
+    Title VARCHAR(200) NOT NULL,
+    Description TEXT NOT NULL,
+    SortOrder INT NOT NULL DEFAULT 0,
+    FOREIGN KEY (ServiceWhyChooseId) REFERENCES ServiceWhyChoose(Id) ON DELETE CASCADE,
+    INDEX idx_service_why_choose_id (ServiceWhyChooseId),
+    INDEX idx_sort_order (SortOrder)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

@@ -1,0 +1,16 @@
+-- Table: Services
+-- MySQL 8.0
+-- Database: brandrindb
+
+USE brandrindb;
+
+CREATE TABLE IF NOT EXISTS Services (
+    Id VARCHAR(36) PRIMARY KEY,
+    Name VARCHAR(200) NOT NULL,
+    Slug VARCHAR(200) NOT NULL UNIQUE,
+    CreatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UpdatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_slug (Slug),
+    INDEX idx_created_at (CreatedAt)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

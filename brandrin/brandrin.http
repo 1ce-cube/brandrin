@@ -1,0 +1,6 @@
+@brandrin_HostAddress = http://localhost:5199
+
+GET {{brandrin_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

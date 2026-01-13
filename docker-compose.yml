@@ -1,0 +1,123 @@
+version: "3.9"
+
+services:
+  # MySQL Database Service
+  mysql:
+    image: mysql:8.0
+    container_name: brandrin_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-brandrindb}
+      MYSQL_USER: ${MYSQL_USER:-appuser}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-apppass}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./brandrin/DatabaseScripts:/docker-entrypoint-initdb.d:ro
+      - ./brandrin/DatabaseScripts/docker-entrypoint-with-permissions.sh:/usr/local/bin/docker-entrypoint-with-permissions.sh:ro
+    entrypoint: ["bash", "/usr/local/bin/docker-entrypoint-with-permissions.sh"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - brandrin_network
+    command: --default-authentication-plugin=mysql_native_password
+
+  # Brandrin API Service
+  brandrin-api:
+    build:
+      context: .
+      dockerfile: brandrin/Dockerfile
+    container_name: brandrin_api
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-5000}:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Production}
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Server=mysql;Port=3306;Database=${MYSQL_DATABASE:-brandrindb};User=${MYSQL_USER:-appuser};Password=${MYSQL_PASSWORD:-apppass};
+      - JwtSettings__SecretKey=${JWT_SECRET_KEY:-YourSuperSecretKeyThatShouldBeAtLeast32CharactersLong!ChangeThisInProduction!}
+      - JwtSettings__Issuer=${JWT_ISSUER:-BrandrinAPI}
+      - JwtSettings__Audience=${JWT_AUDIENCE:-BrandrinClient}
+      - JwtSettings__ExpirationMinutes=${JWT_EXPIRATION_MINUTES:-1440}
+      # CORS Configuration - Comma-separated list of allowed origins
+      # Default includes localhost and common development ports
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS:-http://localhost,http://localhost:80,http://localhost:3000,http://localhost:5173,http://127.0.0.1,http://127.0.0.1:80}
+    volumes:
+      - ./brandrin/wwwroot/images:/app/wwwroot/images
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - brandrin_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/swagger/index.html"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # React Frontend Service (Vite + React + TypeScript)
+  brandrin-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Pass build-time arguments for Vite (required at build time)
+        # Vite uses VITE_ prefix for environment variables
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:5000/api}
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:5000/api}
+    container_name: brandrin_frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    environment:
+      # Runtime environment variables (for reference, but Vite uses build-time vars)
+      - VITE_API_URL=${VITE_API_URL:-http://localhost:5000/api}
+      - VITE_API_BASE_URL=${VITE_API_BASE_URL:-http://localhost:5000/api}
+    depends_on:
+      - brandrin-api
+    networks:
+      - brandrin_network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # phpMyAdmin Service - MySQL Database Management
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: brandrin_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "${PHPMYADMIN_PORT:-8080}:80"
+    environment:
+      - PMA_HOST=mysql
+      - PMA_PORT=3306
+      - PMA_USER=${MYSQL_USER:-appuser}
+      - PMA_PASSWORD=${MYSQL_PASSWORD:-apppass}
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-root}
+      - UPLOAD_LIMIT=300M
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - brandrin_network
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  brandrin_network:
+    driver: bridge
+
+
+

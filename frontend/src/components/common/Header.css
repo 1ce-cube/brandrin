@@ -1,0 +1,118 @@
+/* Header styles will be imported from main CSS files */
+
+.user-info-nav {
+  display: flex;
+  align-items: center;
+  margin-right: 15px;
+}
+
+.user-name {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+}
+
+.bg-btn-danger {
+  background: #dc3545;
+  color: #fff !important;
+}
+
+.bg-btn-danger:hover {
+  background: #c82333;
+  color: #fff !important;
+}
+
+.bg-btn2 {
+  background: #6c757d;
+  color: #fff !important;
+}
+
+.bg-btn2:hover {
+  background: #5a6268;
+  color: #fff !important;
+}
+
+.bg-btn4 {
+  background: #8b5cf6 !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.bg-btn4:hover {
+  background: #7c3aed !important;
+  color: #fff !important;
+  opacity: 1 !important;
+}
+
+/* Ensure login button is always visible */
+.right-end-btn .bg-btn4,
+.right-end-btn li .bg-btn4,
+.nav-list.right-end-btn li .bg-btn4 {
+  display: inline-block !important;
+  padding: 10px 20px !important;
+  border-radius: 5px !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #fff !important;
+}
+
+.right-end-btn .bg-btn4:hover,
+.right-end-btn li .bg-btn4:hover {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(139, 92, 246, 0.3);
+}
+
+/* Ensure all buttons in right-end-btn are visible */
+.right-end-btn li {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.right-end-btn li a,
+.right-end-btn li button {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+}
+
+/* Fix: Make circle span not block pointer events on buttons/links */
+.lnk .circle,
+.btn-br .circle,
+a .circle,
+button .circle {
+  pointer-events: none !important;
+}
+
+/* Ensure links and buttons are clickable */
+.right-end-btn li a.lnk,
+.right-end-btn li button.lnk {
+  position: relative;
+  z-index: 10 !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+
+/* Make sure the entire button area is clickable */
+.right-end-btn li {
+  position: relative;
+  z-index: 10;
+}
+
+.right-end-btn li a,
+.right-end-btn li button {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  pointer-events: auto !important;
+}
+
+/* bg-btn2 styles are defined above and will apply to both Manage Services and Get Quote buttons */

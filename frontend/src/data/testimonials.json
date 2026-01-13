@@ -1,0 +1,23 @@
+{
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Anjali Sharma",
+      "role": "Founder",
+      "company": "Bloom Boutique",
+      "image": "/images/user-thumb/girl.jpg",
+      "text": "Working with this team was an absolute pleasure. They truly listened to our ideas and brought them to life with creativity and precision. Our brand identity and website turned out even better than we imagined!",
+      "rating": 5
+    },
+    {
+      "id": 2,
+      "name": "Rohit Menon",
+      "role": "CEO",
+      "company": "TechLaunch",
+      "image": "/images/user-thumb/user2.jpg",
+      "text": "Their artistic vision and attention to detail are exceptional. From our animated explainer video to our app interface, everything was delivered on time and with amazing quality. Highly recommended!",
+      "rating": 5
+    }
+  ]
+}
+

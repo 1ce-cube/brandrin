@@ -1,0 +1,47 @@
+{
+  "statistics": [
+    {
+      "id": 1,
+      "icon": "/images/icons/startup.svg",
+      "value": 8,
+      "suffix": "+",
+      "label": "Year In Business"
+    },
+    {
+      "id": 2,
+      "icon": "/images/icons/team.svg",
+      "value": 35,
+      "suffix": "+",
+      "label": "Team Members"
+    },
+    {
+      "id": 3,
+      "icon": "/images/icons/deal.svg",
+      "value": 450,
+      "suffix": "",
+      "label": "Happy Clients"
+    },
+    {
+      "id": 4,
+      "icon": "/images/icons/computers.svg",
+      "value": 17,
+      "suffix": "k",
+      "label": "Projects Done"
+    },
+    {
+      "id": 5,
+      "icon": "/images/icons/worker.svg",
+      "value": 38,
+      "suffix": "k",
+      "label": "Hours Worked"
+    },
+    {
+      "id": 6,
+      "icon": "/images/icons/customer-service.svg",
+      "value": 24,
+      "suffix": "/7",
+      "label": "Support Available"
+    }
+  ]
+}
+

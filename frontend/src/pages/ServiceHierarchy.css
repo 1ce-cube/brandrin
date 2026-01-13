@@ -1,0 +1,422 @@
+.service-hierarchy-page {
+  padding: 120px 20px 40px 20px;
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hierarchy-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #ddd;
+}
+
+.hierarchy-header h1 {
+  margin: 0;
+  color: #333;
+}
+
+.error-message {
+  padding: 15px;
+  background: #f8d7da;
+  color: #721c24;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  border: 1px solid #f5c6cb;
+}
+
+.loading-state,
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.empty-state .hint {
+  color: #666;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+.hierarchy-tree {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  margin-bottom: 30px;
+  overflow-x: auto;
+}
+
+.hierarchy-tree > .tree-node {
+  margin-left: 0;
+}
+
+.tree-header {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.tree-header h2 {
+  margin: 0 0 10px 0;
+  color: #333;
+}
+
+.tree-description {
+  color: #666;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* Tree Structure */
+.tree-node {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.tree-node-wrapper {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+}
+
+.tree-connector {
+  position: absolute;
+  left: -30px;
+  top: 0;
+  width: 30px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tree-line-vertical {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  width: 2px;
+  height: 20px;
+  background: #007bff;
+}
+
+.tree-line-horizontal {
+  position: absolute;
+  left: 14px;
+  top: 20px;
+  width: 16px;
+  height: 2px;
+  background: #007bff;
+}
+
+.tree-line-horizontal.last {
+  height: 2px;
+}
+
+.tree-children {
+  margin-left: 60px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.tree-children::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #007bff;
+}
+
+/* Service Card */
+.service-card {
+  background: white;
+  border: 2px solid #007bff;
+  border-radius: 8px;
+  padding: 20px;
+  min-width: 280px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.service-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.service-card.root {
+  border-color: #28a745;
+  background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+}
+
+.service-card.editing {
+  border-color: #ffc107;
+  background: #fffbf0;
+  min-width: 400px;
+}
+
+.service-card-header {
+  margin-bottom: 12px;
+}
+
+.service-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.service-card-body {
+  margin-bottom: 15px;
+}
+
+.service-card-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.service-name {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.root-badge {
+  background: #28a745;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.service-url {
+  font-family: 'Courier New', monospace;
+  color: #007bff;
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.children-indicator {
+  background: #e7f3ff;
+  color: #0066cc;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.edit-form {
+  width: 100%;
+}
+
+.edit-form {
+  width: 100%;
+}
+
+.edit-form .form-group {
+  margin-bottom: 15px;
+}
+
+.edit-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #333;
+}
+
+.edit-form .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-bottom: 5px;
+}
+
+.edit-form .checkbox-label input[type="checkbox"] {
+  width: auto;
+  cursor: pointer;
+}
+
+.edit-form .required {
+  color: #dc3545;
+}
+
+.root-select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.root-select:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.edit-form input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.edit-form input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.edit-form small {
+  display: block;
+  margin-top: 5px;
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #007bff;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #0056b3;
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #545b62;
+}
+
+.btn-edit {
+  background: #ffc107;
+  color: #333;
+  font-weight: 600;
+}
+
+.btn-edit:hover:not(:disabled) {
+  background: #e0a800;
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+  font-weight: 600;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #c82333;
+}
+
+.orphaned-services {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  border-left: 4px solid #dc3545;
+}
+
+.orphaned-services h3 {
+  margin: 0 0 10px 0;
+  color: #dc3545;
+}
+
+.orphaned-hint {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.orphaned-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.orphaned-service {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.orphaned-service .service-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.orphaned-service .service-url {
+  font-family: 'Courier New', monospace;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .hierarchy-tree {
+    padding: 20px;
+  }
+
+  .service-card {
+    min-width: 250px;
+  }
+
+  .service-card.editing {
+    min-width: 100%;
+  }
+
+  .tree-children {
+    margin-left: 30px;
+    padding-left: 15px;
+  }
+
+  .tree-connector {
+    left: -20px;
+    width: 20px;
+  }
+}
+

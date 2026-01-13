@@ -1,0 +1,70 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: brandrin_mysql_test
+    restart: unless-stopped
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: brandrindb
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppass
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - mysql_test_data:/var/lib/mysql
+      - ./brandrin/DatabaseScripts:/docker-entrypoint-initdb.d:ro
+
+    command: >
+      --default-authentication-plugin=mysql_native_password
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+    networks:
+      - default
+
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: brandrin_phpmyadmin_test
+    restart: unless-stopped
+
+    ports:
+      - "8080:80"
+
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+
+      # 🚨 DO NOT SET PMA_USER OR PMA_PASSWORD
+      # This forces manual login every time
+      PMA_ARBITRARY: 1
+      UPLOAD_LIMIT: 300M
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    networks:
+      - brandrin_test_network
+
+
+volumes:
+  mysql_test_data:
+    driver: local
+
+
+networks:
+  brandrin_test_network:
+    driver: bridge

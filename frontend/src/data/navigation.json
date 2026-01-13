@@ -1,0 +1,139 @@
+{
+  "menuItems": [
+    {
+      "label": "Graphic Design",
+      "href": "#",
+      "hasDropdown": true,
+      "submenu": [
+        {
+          "heading": "Brand Identity",
+          "items": [
+            { "label": "Logo Design", "href": "#", "badge": "New" },
+            { "label": "Stationery Design", "href": "#" },
+            { "label": "Letterhead Design", "href": "#" },
+            { "label": "Brand Identity Pack", "href": "#" },
+            { "label": "Logo & Social Media Pack", "href": "#" }
+          ]
+        },
+        {
+          "heading": "Clothing & Merchandise",
+          "items": [
+            { "label": "T-Shirt Design", "href": "#", "badge": "New" },
+            { "label": "Cap & Hat Design", "href": "#" },
+            { "label": "Bag & Tote Design", "href": "#" },
+            { "label": "Personalized Mug Design", "href": "#" }
+          ]
+        },
+        {
+          "heading": "Business & Advertising",
+          "items": [
+            { "label": "Poster Design", "href": "#" },
+            { "label": "Catalog Design", "href": "#" },
+            { "label": "Flyer Design", "href": "#" },
+            { "label": "Newspaper Ad", "href": "#" },
+            { "label": "Newsletter Design", "href": "#" },
+            { "label": "Brochure Design", "href": "#" },
+            { "label": "Advert Design", "href": "#" },
+            { "label": "Postcard Design", "href": "#" },
+            { "label": "Presentation Design", "href": "#" }
+          ]
+        },
+        {
+          "heading": "Digital Design",
+          "items": [
+            { "label": "Banner Design", "href": "#" },
+            { "label": "Social Media Post", "href": "#" },
+            { "label": "Emailer Design", "href": "#" },
+            { "label": "Facebook Cover Design", "href": "#" },
+            { "label": "Linkedin Cover Design", "href": "#" },
+            { "label": "Youtube Channel Pack", "href": "#" }
+          ]
+        },
+        {
+          "heading": "Books & Magazine",
+          "items": [
+            { "label": "Book Cover Design", "href": "#" },
+            { "label": "Interior Formatting", "href": "#" },
+            { "label": "eBook", "href": "#" },
+            { "label": "Notebook Cover Design", "href": "#" },
+            { "label": "Magazine Design", "href": "#" }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Illustration & Art",
+      "href": "#",
+      "hasDropdown": true,
+      "submenu": [
+        { "label": "Digital Art", "href": "#" },
+        { "label": "Cartoon Character", "href": "#" },
+        { "label": "Caricature", "href": "#" },
+        { "label": "Mascot Illustration", "href": "#" },
+        { "label": "Game Illustration", "href": "#" },
+        { "label": "Icon Illustration", "href": "#" },
+        { "label": "Children Book Illustration", "href": "#" }
+      ]
+    },
+    {
+      "label": "Animation & Video",
+      "href": "#",
+      "hasDropdown": true,
+      "submenu": [
+        { "label": "Youtube Intro, Outro", "href": "#" },
+        { "label": "Video Editing", "href": "#" },
+        { "label": "Children Book Animation", "href": "#" },
+        { "label": "2d Animation", "href": "#" },
+        { "label": "Gif Animation", "href": "#" },
+        { "label": "Explainer Video", "href": "#" }
+      ]
+    },
+    {
+      "label": "Website Design",
+      "href": "#",
+      "hasDropdown": true,
+      "submenu": [
+        { "label": "Static Website Designing", "href": "#" },
+        { "label": "Corporate Website Designing", "href": "#" },
+        { "label": "Dynamic Website Development", "href": "#" },
+        { "label": "Dynamic Product Catalogue", "href": "#" },
+        { "label": "PHP Website Designing", "href": "#" },
+        { "label": "CMS Website Designing", "href": "#" },
+        { "label": "School Website Designing", "href": "#" },
+        { "label": "Website Re-Designing", "href": "#" },
+        { "label": "Ecommerce Solutions", "href": "#" },
+        { "label": "Blog Development", "href": "#" }
+      ]
+    },
+    {
+      "label": "App",
+      "href": "#",
+      "hasDropdown": true,
+      "submenu": [
+        { "label": "Android Application", "href": "#" },
+        { "label": "IOS Application", "href": "#" }
+      ]
+    },
+    {
+      "label": "Digital Marketing",
+      "href": "#",
+      "hasDropdown": true,
+      "submenu": [
+        { "label": "Search Engine Optimization", "href": "#" },
+        { "label": "Social Media Optimization", "href": "#" },
+        { "label": "Facebook Promotion", "href": "#" },
+        { "label": "Instagram Promotion", "href": "#" }
+      ]
+    },
+    {
+      "label": "Blog",
+      "href": "#",
+      "hasDropdown": false
+    }
+  ],
+  "ctaButton": {
+    "label": "Request A Quote",
+    "href": "/get-quote"
+  }
+}
+

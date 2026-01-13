@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  # Brandrin API Service
+  # NOTE: This version uses network_mode: host to allow localhost:3306 MySQL connections
+  # Trade-off: Less isolation, port conflicts possible
+  brandrin-api:
+    build:
+      context: .
+      dockerfile: brandrin/Dockerfile
+    container_name: brandrin_api
+    restart: unless-stopped
+    network_mode: host  # Use host network - allows localhost:3306 to work
+    environment:
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Production}
+      - ASPNETCORE_URLS=http://+:8080
+      # With network_mode: host, localhost refers to the host machine
+      - ConnectionStrings__DefaultConnection=Server=localhost;Port=${MYSQL_PORT:-3306};Database=${MYSQL_DATABASE:-brandrindb};User=${MYSQL_USER:-appuser};Password=${MYSQL_PASSWORD};
+      - JwtSettings__SecretKey=${JWT_SECRET_KEY:-YourSuperSecretKeyThatShouldBeAtLeast32CharactersLong!ChangeThisInProduction!}
+      - JwtSettings__Issuer=${JWT_ISSUER:-BrandrinAPI}
+      - JwtSettings__Audience=${JWT_AUDIENCE:-BrandrinClient}
+      - JwtSettings__ExpirationMinutes=${JWT_EXPIRATION_MINUTES:-1440}
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS:-}
+    volumes:
+      - ./brandrin/wwwroot/images:/app/wwwroot/images
+    # Note: ports mapping is not needed with network_mode: host
+    # The app will be accessible directly on host ports
+
+  # React Frontend Service (Vite + React + TypeScript)
+  brandrin-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:5000/api}
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:5000/api}
+    container_name: brandrin_frontend
+    restart: unless-stopped
+    network_mode: host  # Use host network
+    environment:
+      - VITE_API_URL=${VITE_API_URL:-http://localhost:5000/api}
+      - VITE_API_BASE_URL=${VITE_API_BASE_URL:-http://localhost:5000/api}
+    depends_on:
+      - brandrin-api
+    # Note: ports mapping is not needed with network_mode: host
+

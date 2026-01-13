@@ -1,0 +1,31 @@
+{
+  "company": {
+    "name": "Brandrin",
+    "logo": "/images/white-logo.png",
+    "description": "Welcome to our creative world — where ideas come alive, stories find their visual voice, and technology merges seamlessly with artistry.",
+    "description2": "We are a team of passionate creators, thinkers, and problem-solvers, driven by a love for design and a desire to help brands and individuals shine."
+  },
+  "contact": {
+    "email": "info@brandrin.com",
+    "phone": "+91-9958967356",
+    "address": "Sector - 5, Rohini, New Delhi - 110085",
+    "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6405.929662343881!2d77.0989892624104!3d28.71614536140655!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d01526c382181%3A0xaec488f9680d229b!2sSector%205%2C%20Rohini%2C%20Delhi%2C%20110085!5e1!3m2!1sen!2sin!4v1751869451696!5m2!1sen!2sin"
+  },
+  "links": [
+    { "label": "Home", "href": "/" },
+    { "label": "Logo Design", "href": "/service/logo-design" },
+    { "label": "Children Book Illustration", "href": "/service/children-book-illustration" },
+    { "label": "2D Animation", "href": "/service/2d-animation" },
+    { "label": "Website Development", "href": "/service/website-development" },
+    { "label": "SEO", "href": "/service/seo" },
+    { "label": "SMO", "href": "/service/smo" },
+    { "label": "Contact", "href": "/get-quote" }
+  ],
+  "social": [
+    { "icon": "fab fa-facebook", "href": "#" },
+    { "icon": "fab fa-instagram", "href": "#" },
+    { "icon": "fab fa-linkedin", "href": "#" }
+  ],
+  "copyright": "© 2020-2025. All Rights Reserved By Brandrin"
+}
+
